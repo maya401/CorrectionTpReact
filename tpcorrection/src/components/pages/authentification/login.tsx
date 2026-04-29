@@ -1,17 +1,26 @@
 import React, { useState } from "react";
+import Button from "../../buttons";
+import { toast } from "sonner";
+
 
 export default function LoginPage() {
   const [email, setEmail] = useState("test@gmail.com");
   const [password, setPassword] = useState("");
-
+ 
+  
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    console.log("email:", email);
-    console.log("password:", password);
+    const user = {
+      email: email,
+      password : password
+    }
 
-    alert("Connexion réussie !");
-    window.location.href = "/dashboard";
+    localStorage.setItem("users", JSON.stringify(user))
+
+    toast.success('connexion reussie');
+     window.location.href = "/dashboard";
+   
   };
   return (
     <div className="bg-purple-600 flex items-center justify-center h-screen  w-full">
@@ -44,7 +53,10 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              
             />
+
+            
           </div>
           <button
             type="submit"
@@ -54,6 +66,11 @@ export default function LoginPage() {
           </button>
           
         </form>
+
+          <div className="flex mt-5 gap-6">
+          <p>Pas de compte ?  </p>
+        <Button className="border-b-2 text-purple-600" text=" S'inscrire" link="/inscription"/>
+        </div>
     
       </div>
     </div>

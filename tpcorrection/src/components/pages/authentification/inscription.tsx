@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { toast } from "sonner";
 
 export default function SignUpPage() {
   const [email, setEmail] = useState("");
@@ -6,15 +7,29 @@ export default function SignUpPage() {
   const [prenom, setPrenom] = useState("");
   const [nom, setNom] = useState("");
   const [telephone, setTelephone] = useState("");
+  const [checkPassword, setCheckpassword] = useState('');
+
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    localStorage.setItem("email", email);
-    localStorage.setItem("password", password);
-    localStorage.setItem("prenom", prenom);
-    localStorage.setItem("nom", nom);
-    localStorage.setItem("telephone", telephone);
+      if(password === checkPassword){
+      toast.success('Mots de passe validés !')
+       window.location.href = "/dashboard";
+    }else {
+      alert("mot de pass incorrect")
+    }
+    
+     
+    const user = {
+      email: email,
+      password: password,
+      prenom: prenom,
+      nom: nom,
+      telephone: telephone
+    }
+    localStorage.setItem("user", JSON.stringify(user))
 
     alert("Connexion réussie !");
     window.location.href = "/login";
@@ -93,6 +108,19 @@ export default function SignUpPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+            />
+
+             <label className="block text-sm font-medium text-gray-700">
+              Confirmez votre mot de pass
+            </label>
+            <input
+              type="password"
+              className="mt-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500"
+              placeholder="confirmez votre mot de passe"
+              value={checkPassword}
+              onChange={(e) => setCheckpassword(e.target.value) }
+              required
+             
             />
           </div>
           <button

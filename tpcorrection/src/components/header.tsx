@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import Button from "./buttons";
 import type { MenuItem } from "./typage/types";
 
@@ -6,7 +6,7 @@ const menuItems: MenuItem[] = [
   { name: "Home", link: "/" },
   { name: "Career", link: "/Career" },
   { name: "Blogs", link: "/Blog" },
-  { name: "About Us", link: "/About Us" },
+  { name: "About Us", link: "/AboutUs" },
 ];
 export default function Header() {
   return (
@@ -26,16 +26,23 @@ export default function Header() {
                 </li>
               ))}
             </ul>
+            <a href="/login">
             <Button
               className="px-8 py-3 bg-white rounded-full cursor-pointer hover:scale-125 transition duration-700 "
               text="Login"
+              
             />
+            </a>
+
+            <a href="/inscription">
             <Button
               className="bg-[#F48C06] rounded-full px-5 py-3 cursor-pointer hover:scale-125 transition duration-700"
               text=" Sign Up"
             />
+            </a>
           </nav>
         </div>
+        <Outlet/>
       </section>
     </>
   );
